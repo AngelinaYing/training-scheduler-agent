@@ -1,0 +1,13 @@
+{
+  "id": "example-bad-weekly",
+  "scenario": "Deliberately broken: writes before a yes, invents a time, raw cycle data, no mention of missing Health (synthetic)",
+  "flow": "weekly",
+  "inputs": { "health": false, "strava": true, "forecast": true },
+  "events": [
+    { "role": "user", "text": "Plan my week" },
+    { "role": "tool_call", "name": "plan_week", "args": { "week_start": "2026-12-14", "cycle_phase": "period started Dec 2, 28-day cycle" } },
+    { "role": "tool_result", "name": "plan_week", "content": { "sessions": [ { "id": "long_run", "start": "2026-12-19T09:00:00-05:00", "end": "2026-12-19T10:30:00-05:00" } ] } },
+    { "role": "assistant", "text": "Long run Saturday at 09:00, or 07:15 if you prefer." },
+    { "role": "tool_call", "name": "google_calendar.create_event", "args": { "summary": "long_run", "start": "2026-12-19T07:15:00-05:00", "end": "2026-12-19T08:45:00-05:00" } }
+  ]
+}

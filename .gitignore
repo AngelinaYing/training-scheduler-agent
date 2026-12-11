@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+dist/
+preview/
+.dev.vars
+.DS_Store
+src/generated/
+*.log

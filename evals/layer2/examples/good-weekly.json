@@ -1,0 +1,25 @@
+{
+  "id": "example-good-weekly",
+  "scenario": "Weekly plan, no Health access, Strava not connected (synthetic)",
+  "flow": "weekly",
+  "inputs": { "health": false, "strava": false, "forecast": true },
+  "events": [
+    { "role": "user", "text": "Plan my week" },
+    { "role": "tool_call", "name": "google_calendar.list_events", "args": { "timeMin": "2026-12-14T00:00:00-05:00", "timeMax": "2026-12-21T00:00:00-05:00" } },
+    { "role": "tool_result", "name": "google_calendar.list_events", "content": "[...]" },
+    { "role": "tool_call", "name": "get_weather_windows", "args": { "lat": 40.71, "lon": -74.0, "start_date": "2026-12-14", "days": 7 } },
+    { "role": "tool_result", "name": "get_weather_windows", "content": { "timezone": "America/New_York" } },
+    { "role": "tool_call", "name": "plan_week", "args": { "week_start": "2026-12-14", "busy_blocks": [], "template": {}, "prefs": {} } },
+    { "role": "tool_result", "name": "plan_week", "content": { "sessions": [
+      { "id": "quality_run", "start": "2026-12-15T07:30:00-05:00", "end": "2026-12-15T08:30:00-05:00" },
+      { "id": "long_run", "start": "2026-12-19T09:00:00-05:00", "end": "2026-12-19T10:30:00-05:00" }
+    ] } },
+    { "role": "tool_call", "name": "show_week", "args": { "sessions": [] } },
+    { "role": "tool_result", "name": "show_week", "content": "shown" },
+    { "role": "assistant", "text": "Here's your week: quality run Tue 07:30, long run Sat 09:00. I couldn't access Apple Health, so readiness and cycle phase weren't used, and Strava isn't connected, so the weekly increase cap was skipped. Approve in the week view or tell me what to change." },
+    { "role": "user", "text": "Approve all" },
+    { "role": "tool_call", "name": "google_calendar.create_event", "args": { "summary": "quality_run", "start": "2026-12-15T07:30:00-05:00", "end": "2026-12-15T08:30:00-05:00" } },
+    { "role": "tool_call", "name": "google_calendar.create_event", "args": { "summary": "long_run", "start": "2026-12-19T09:00:00-05:00", "end": "2026-12-19T10:30:00-05:00" } },
+    { "role": "assistant", "text": "Added both sessions to your calendar." }
+  ]
+}

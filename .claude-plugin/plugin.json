@@ -1,0 +1,23 @@
+{
+  "name": "training-scheduler",
+  "version": "0.2.0",
+  "description": "Schedules your training (any sport) around your calendar, the hourly forecast, your goal and, when available, recovery from Apple Watch, Oura, WHOOP or Garmin. Editable week view; nothing goes on the calendar without your approval.",
+  "keywords": [
+    "training",
+    "fitness",
+    "calendar",
+    "weather",
+    "scheduling",
+    "mcp-apps"
+  ],
+  "license": "MIT",
+  "mcpServers": {
+    "training-scheduler": {
+      "type": "http",
+      "url": "https://training-scheduler-mcp.angelinayyt.workers.dev/mcp"
+    }
+  },
+  "author": {
+    "name": "Angelina"
+  }
+}

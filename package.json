@@ -1,0 +1,33 @@
+{
+  "name": "training-scheduler-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server + Claude skill that schedules training around calendar, weather and recovery.",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "dev": "npm run build:ui && wrangler dev",
+    "deploy": "npm run build:ui && wrangler deploy",
+    "test": "npm run build:ui && vitest run",
+    "typecheck": "npm run build:ui && tsc --noEmit",
+    "check:transcripts": "node --experimental-strip-types evals/layer2/check-transcripts.ts",
+    "mcp:local": "node scripts/build-ui.mjs >&2 && node --no-warnings src/stdio.ts",
+    "package:plugin": "sh scripts/package-plugin.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/core": "^2.5.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261209.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "license": "MIT"
+}

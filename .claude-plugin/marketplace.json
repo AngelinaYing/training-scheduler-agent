@@ -1,0 +1,14 @@
+{
+  "name": "training-scheduler",
+  "owner": {
+    "name": "Angelina"
+  },
+  "plugins": [
+    {
+      "name": "training-scheduler",
+      "source": "./",
+      "description": "Schedules your training (any sport) around your calendar, the hourly forecast, your goal and, when available, recovery from Apple Watch, Oura, WHOOP or Garmin. Editable week view; nothing goes on the calendar without your approval.",
+      "version": "0.2.0"
+    }
+  ]
+}
