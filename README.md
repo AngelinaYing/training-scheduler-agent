@@ -39,7 +39,7 @@ The plugin is saved to your Claude account, so it also works in the desktop and 
 ### In Claude Code
 
 ```text
-/plugin marketplace add OWNER/REPO
+/plugin marketplace add AngelinaYing/training-scheduler-agent
 /plugin install training-scheduler@training-scheduler
 ```
 
