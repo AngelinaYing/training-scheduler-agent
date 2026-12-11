@@ -20,7 +20,7 @@ A Claude plugin that schedules your workouts around your real life. Ask *"plan m
 
 You need a paid Claude plan (Pro, Max, Team or Enterprise) and a Google Calendar or Microsoft 365 connector in Claude.
 
-1. **Download the plugin file.** Open [`training-scheduler-plugin.zip`](training-scheduler-plugin.zip) in this repo and click **Download raw file**. It contains only the instructions for Claude and the server's address: no code and no personal data.
+1. **Download the plugin file.** [**Download training-scheduler-plugin.zip**](https://github.com/AngelinaYing/training-scheduler-agent/raw/main/training-scheduler-plugin.zip). It contains only the instructions for Claude and the server's address: no code and no personal data.
 2. **Upload it to Claude.** On [claude.ai](https://claude.ai) in a browser, go to **Customize → Plugins → Add → Upload plugin** and choose the zip.
 3. **Connect the training-scheduler connector.** On the plugin's page, if `training-scheduler` shows **Not connected**, click **Connect**.
 
